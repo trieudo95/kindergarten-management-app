@@ -1,0 +1,25 @@
+<aside class="sidebar" id="sidebar" aria-label="{{navigationLabel}}">
+  <div class="brand-row">
+    <a class="brand" href="#dashboard">
+      <span class="brand-mark">{{{brandIcon}}}</span><span><strong>{{schoolName}}</strong><span>{{managementLabel}}</span></span>
+    </a>
+    <button class="icon-button sidebar-close" type="button" data-action="toggle-sidebar" aria-label="{{closeLabel}}">{{{closeIcon}}}</button>
+  </div>
+  <nav>
+    {{#groups}}
+    <div class="nav-group">
+      <p>{{title}}</p>
+      {{#links}}
+      <a href="#{{route}}" class="nav-link{{#active}} active{{/active}}"{{#active}} aria-current="page"{{/active}}>
+        {{{glyph}}}<span>{{label}}</span>{{#unread}}<span class="nav-count" aria-label="{{unreadLabel}}">{{unread}}</span>{{/unread}}
+      </a>
+      {{/links}}
+    </div>
+    {{/groups}}
+  </nav>
+  <div class="sidebar-bottom">
+    <button type="button" class="nav-link" data-action="settings">{{{settingsIcon}}}<span>{{settingsLabel}}</span></button>
+    <div class="demo-card">{{{demoIcon}}}<div><strong>{{demoLabel}}</strong><span>{{fictionalData}}</span></div></div>
+  </div>
+</aside>
+<button class="sidebar-scrim" type="button" data-action="toggle-sidebar" aria-label="{{closeLabel}}" tabindex="-1"></button>

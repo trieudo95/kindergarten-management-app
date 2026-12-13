@@ -1,0 +1,11 @@
+<div class="room-list">
+  {{#rooms}}
+  <button class="room-row" data-action="room-attendance" data-id="{{id}}" type="button">
+    {{{glyph}}}
+    <span class="room-description"><strong>{{name}}</strong><span>{{ages}}</span></span>
+    <span class="room-count"><strong>{{present}}<span> / {{count}}</span></strong>
+      <span class="progress tone-{{color}}"><span style="--progress: {{progress}}%"></span></span>
+    </span>
+  </button>
+  {{/rooms}}
+</div>

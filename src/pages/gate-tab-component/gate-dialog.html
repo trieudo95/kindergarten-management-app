@@ -1,0 +1,19 @@
+<header class="dialog-heading"><h2 id="gate-dialog-title">{{title}}</h2><button class="button small secondary" type="button" data-gate="close">{{close}}</button></header>
+{{#grants}}<div class="gate-grant"><strong>{{name}}</strong><small class="cell-detail">{{starts}} – {{ends}} {{revokedLabel}}</small>
+  {{^revoked}}<button class="button secondary small" data-gate="review-revoke" data-child="{{childId}}" data-grant="{{id}}">{{revoke}}</button>{{/revoked}}
+</div>{{/grants}}
+<form class="dialog-form" data-gate-form="{{action}}" data-child="{{childId}}" data-visit="{{visit}}" data-grant="{{grantId}}">
+  {{#release}}
+    {{#hasGrants}}<label>{{recipient}}<select name="recipientId" required><option value="">{{choose}}</option>{{#choices}}<option value="{{id}}">{{name}}</option>{{/choices}}</select></label>
+    <label>{{basis}}<select name="basis" required><option value="">{{chooseBasis}}</option><option value="roster">{{roster}}</option><option value="delegation">{{delegation}}</option></select></label>{{/hasGrants}}
+    {{^hasGrants}}<p>{{noGrants}}</p>{{/hasGrants}}
+  {{/release}}
+  {{#grant}}
+    <label>{{recipient}}<input name="name" required maxlength="120"></label>
+    <div class="field-row"><label>{{validFrom}}<input type="date" name="starts" value="{{day}}" required></label><label>{{validTo}}<input type="date" name="ends" min="{{day}}" value="{{day}}" required></label></div>
+    <label class="gate-checkbox"><input type="checkbox" name="basis" value="verified" required>{{verifyGrant}}</label>
+  {{/grant}}
+  {{#confirmation}}<p>{{confirmation}}</p>{{/confirmation}}
+  {{#submit}}<div class="dialog-actions"><button type="submit" class="button primary">{{submit}}</button></div>{{/submit}}
+  {{#release}}<button type="submit" name="decision" value="refuse" class="button secondary" formnovalidate>{{refuse}}</button>{{/release}}
+</form>

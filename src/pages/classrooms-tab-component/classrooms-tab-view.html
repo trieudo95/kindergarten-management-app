@@ -1,0 +1,15 @@
+{{{heading}}}
+<div class="record-grid">
+  {{#rooms}}
+  <article class="panel room-card">
+    <div class="room-card-heading">{{{glyph}}}<div><h2>{{name}}</h2><p>{{ages}}</p></div></div>
+    <dl>
+      <div><dt>{{enrolledLabel}}</dt><dd>{{enrolled}} / {{capacity}}</dd></div>
+      <div><dt>{{presentLabel}}</dt><dd>{{present}}</dd></div>
+      <div><dt>{{dutyLabel}}</dt><dd>{{onDuty}}</dd></div>
+    </dl>
+    <div class="teacher-list">{{{teachers}}}</div>
+    {{{rosterButton}}} {{{attendanceButton}}}
+  </article>
+  {{/rooms}}
+</div>

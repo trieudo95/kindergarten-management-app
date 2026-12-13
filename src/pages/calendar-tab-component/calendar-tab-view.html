@@ -1,0 +1,24 @@
+{{{heading}}}
+<section class="panel calendar-panel">
+  <div class="panel-heading">
+    <h2>{{month}}</h2>
+    <div class="calendar-nav">
+      <button class="icon-button" type="button" data-action="calendar-prev" aria-label="{{previousLabel}}">{{{previousIcon}}}</button>
+      {{{todayButton}}}
+      <button class="icon-button" type="button" data-action="calendar-next" aria-label="{{nextLabel}}">{{{nextIcon}}}</button>
+    </div>
+  </div>
+  <div class="calendar-days" aria-label="{{calendarLabel}}">
+    {{#weekdays}}<span class="calendar-weekday">{{.}}</span>{{/weekdays}}
+    {{#days}}
+    <div class="calendar-day{{#otherMonth}} other-month{{/otherMonth}}">
+      <span class="day-number{{#current}} current{{/current}}">{{number}}</span>
+      {{#events}}<button title="{{title}}" class="calendar-event" type="button" data-action="event-detail" data-id="{{id}}">{{title}}</button>{{/events}}
+    </div>
+    {{/days}}
+  </div>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>{{eventsHeading}}</h2></div></div>
+  {{{events}}}
+</section>

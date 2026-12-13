@@ -1,0 +1,9 @@
+<div class="event-list">
+  {{#events}}
+  <button class="event-row" type="button" data-action="event-detail" data-id="{{id}}">
+    <span class="event-date"><span>{{month}}</span><strong>{{day}}</strong></span>
+    <span><strong>{{title}}</strong><span>{{time}} · {{roomName}}</span></span>
+    {{{chevron}}}
+  </button>
+  {{/events}}
+</div>

@@ -1,0 +1,39 @@
+{{{heading}}}
+<p class="gate-notice" role="status" aria-live="polite">{{notice}}</p>
+{{#pending}}
+<div class="panel gate-block"><p>{{pendingLabel}}</p><small>{{requestLabel}} · {{id}}</small>
+<button type="button" class="button secondary" data-gate="lookup">{{lookup}}</button></div>
+{{/pending}}
+{{#loading}}<div class="panel gate-block"><p>{{message}}</p><div class="gate-actions">
+  <button type="button" class="button secondary small" data-gate="refresh">{{refresh}}</button>
+  <button type="button" class="button secondary small" data-gate="logout">{{logout}}</button>
+</div></div>{{/loading}}
+{{#login}}
+<form class="panel dialog-form gate-login" data-gate-form="login">
+  <label>{{code}}<input name="code" type="password" required maxlength="160" autocomplete="current-password"></label>
+  <p class="muted">{{hint}}</p>
+  <button type="submit" class="button primary">{{submit}}</button>
+</form>
+{{/login}}
+{{#roster}}
+<div class="summary-grid">{{{present}}}{{{departed}}}{{{waiting}}}</div>
+<section class="panel records-panel">
+  <div class="panel-heading"><div><h2>{{actor.name}}</h2><p>{{day}}</p></div>
+    <div class="gate-actions"><button class="button secondary small" data-gate="refresh">{{refresh}}</button><button class="button secondary small" data-gate="logout">{{logout}}</button></div>
+  </div>
+  <div class="table-scroll"><table><thead><tr><th>{{childLabel}}</th><th>{{stateLabel}}</th><th>{{evidence}}</th><th>{{actionLabel}}</th></tr></thead><tbody>
+    {{#children}}<tr><td>{{{person}}}</td><td>{{{status}}}{{#arrival}}<small class="cell-detail">{{arrival}}</small>{{/arrival}}</td>
+      <td>{{#recipient}}<strong>{{recipient}}</strong><small class="cell-detail">{{releasedBy}} · {{time}}</small><small class="cell-detail">{{basisText}}</small>{{/recipient}}{{^recipient}}—{{/recipient}}</td>
+      <td><div class="gate-actions">{{#actions}}<button type="button" class="button small {{kind}}" data-gate="{{action}}" data-child="{{id}}">{{label}}</button>{{/actions}}</div></td></tr>{{/children}}
+  </tbody></table></div>
+</section>
+{{^pending}}<details class="panel gate-block"><summary>{{lookup}}</summary>
+  <form class="dialog-form" data-gate-form="lookup"><label>{{requestLabel}}<input name="requestId" required minlength="16" maxlength="80" pattern="[A-Za-z0-9_\-]{16,80}" autocomplete="off"></label>
+    <button type="submit" class="button secondary">{{lookup}}</button>
+  </form>
+</details>{{/pending}}
+{{#hasExceptions}}<section class="panel gate-exceptions"><div class="panel-heading"><h2>{{exceptionsLabel}}</h2></div>
+  {{#exceptions}}<p><strong>{{child}} · {{actor}}</strong><small class="cell-detail">{{time}}</small>{{message}}</p>{{/exceptions}}
+</section>{{/hasExceptions}}
+{{/roster}}
+<dialog class="gate-dialog"></dialog>

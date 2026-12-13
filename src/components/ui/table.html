@@ -1,0 +1,11 @@
+<div class="table-scroll" tabindex="0" role="region" aria-label="{{label}}">
+  <table>
+    <thead>
+      <tr>{{#columns}}<th scope="col">{{#name}}{{name}}{{/name}}{{^name}}<span class="sr-only">{{actionsLabel}}</span>{{/name}}</th>{{/columns}}</tr>
+    </thead>
+    <tbody>
+      {{{rows}}}
+      {{#emptyContent}}<tr><td colspan="{{columnCount}}">{{{emptyContent}}}</td></tr>{{/emptyContent}}
+    </tbody>
+  </table>
+</div>

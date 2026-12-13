@@ -1,0 +1,11 @@
+.event-row strong { font-size: .88rem; font-weight: 850; }
+.event-row > span:nth-child(2) > span { font-size: .78rem; color: var(--muted); }
+.event-list { padding: 0 1.12rem .65rem; }
+.event-row { display: flex; width: 100%; gap: .65rem; align-items: center; padding: .65rem 0; border: 0; border-bottom: 1px solid #edf0ed; text-align: left; }
+.event-row:last-child { border-bottom: 0; }
+.event-row > span:nth-child(2) > span { display: block; overflow-wrap: anywhere; }
+.event-row > svg { margin-left: auto; flex: none; }
+.event-row:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.event-date { display: grid; place-items: center; line-height: 1; gap: .18rem; width: 40px; flex: none; border-radius: 9px; padding: .37rem .24rem; background: #e9f2e8; color: #30644d; }
+.event-date span { font-size: .68rem; text-transform: uppercase; font-weight: 850; letter-spacing: .04em; }
+.event-date strong { font-size: .92rem; }

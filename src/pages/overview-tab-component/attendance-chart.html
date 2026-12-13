@@ -1,0 +1,19 @@
+<div class="chart-meta"><strong>{{average}}</strong><span>{{averageLabel}}</span></div>
+<div class="chart" aria-label="{{chartLabel}}">
+  <div class="chart-scale" aria-hidden="true">{{#ticks}}<span>{{.}}</span>{{/ticks}}</div>
+  <div class="chart-plot">
+    <div class="chart-lines" aria-hidden="true">{{#ticks}}<span></span>{{/ticks}}</div>
+    <div class="chart-bars">
+      {{#bars}}
+      <button class="chart-day{{#selected}} selected{{/selected}}" type="button" data-action="chart-date" data-id="{{date}}" aria-label="{{detail}}">
+        <span class="bar-track">
+          <span class="bar-fill" style="--height: {{height}}%"></span>
+          <span class="chart-tooltip" aria-hidden="true">{{count}}</span>
+        </span>
+        <span class="chart-label" aria-hidden="true">{{label}}</span>
+      </button>
+      {{/bars}}
+    </div>
+  </div>
+</div>
+<div class="chart-legend"><span></span>{{legend}}</div>

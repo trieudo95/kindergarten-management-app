@@ -1,0 +1,11 @@
+.room-card h2 { font-size: 1.07rem; font-weight: 850; letter-spacing: -.025em; }
+.room-card-heading p { margin-top: .22rem; color: var(--muted); font-size: .82rem; }
+.room-card-heading { display: flex; align-items: center; gap: .65rem; }
+.room-card { padding: 1.1rem; }
+.room-card dl { display: flex; gap: .8rem; justify-content: space-between; margin: .9rem 0; padding: .65rem 0; border-block: 1px solid var(--border); }
+.room-card dt { color: var(--muted); font-size: .82rem; }
+.room-card dd { margin: .13rem 0 0; font-weight: 850; font-size: 1.12rem; }
+.teacher-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-bottom: .85rem; }
+.teacher-list .person { gap: .45rem; }
+.teacher-list .person strong { white-space: normal; }
+.room-card .button { margin: .23rem .3rem .05rem 0; }

@@ -1,0 +1,16 @@
+.room-list { padding: 0 1.12rem .7rem; }
+.room-row { display: flex; align-items: center; gap: .63rem; width: 100%; text-align: left; padding: .62rem 0; border: 0; border-bottom: 1px solid #edf0ed; }
+.room-row:last-child { border-bottom: 0; }
+.room-row:hover .room-description strong { color: #23634a; text-decoration: underline; text-underline-offset: 4px; }
+.room-description, .room-count { display: grid; gap: .18rem; line-height: 1.27; }
+.room-description strong { font-size: .88rem; font-weight: 850; }
+.room-description > span { font-size: .78rem; color: var(--muted); }
+.room-count { margin-left: auto; text-align: right; min-width: 49px; justify-items: end; }
+.room-count strong { font-size: .87rem; white-space: nowrap; }
+.room-count strong span { color: var(--muted); font-size: .81rem; font-weight: 700; }
+.progress { display: block; width: 53px; height: 4px; border-radius: 4px; background: var(--tone-bg); }
+.progress > span { display: block; width: var(--progress); height: 100%; border-radius: inherit; background: var(--tone-strong); }
+
+@media (max-width: 1150px) {
+  .room-row { gap: .5rem; }
+}

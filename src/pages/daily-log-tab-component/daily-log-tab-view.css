@@ -1,0 +1,11 @@
+.log-list { padding: 0 1.1rem .5rem; }
+.log-row { display: flex; gap: .65rem; padding: .85rem 0; border-top: 1px solid var(--border); align-items: flex-start; }
+.log-row h2 { font-size: .96rem; }
+.log-row h2 > span, .log-row time { color: var(--muted); font-size: .8rem; font-weight: 650; }
+.log-row p { font-size: .9rem; margin-top: .25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.log-row time { margin-left: auto; text-align: right; flex: none; }
+
+@media (max-width: 690px) {
+  .log-row { flex-wrap: wrap; }
+  .log-row > div { flex: 1; }
+}

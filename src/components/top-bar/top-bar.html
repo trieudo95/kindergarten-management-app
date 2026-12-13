@@ -1,0 +1,21 @@
+<header class="topbar">
+  <div class="breadcrumbs">
+    <button class="icon-button mobile-menu" type="button" data-action="toggle-sidebar" aria-label="{{openMenuLabel}}" aria-expanded="{{sidebarExpanded}}" aria-controls="sidebar">{{{menuIcon}}}</button>
+    <span>{{workspaceLabel}}</span>{{{chevron}}}<strong>{{title}}</strong>
+  </div>
+  <div class="topbar-actions">
+    <button type="button" class="top-search" data-action="search" aria-label="{{searchLabel}}">{{{searchIcon}}}<span>{{searchHint}}</span><kbd>Ctrl K</kbd></button>
+    <div class="popover-wrap">
+      <button class="icon-button notification-button" type="button" data-action="toggle-panel" data-id="notifications" aria-label="{{notificationLabel}}" aria-expanded="false" aria-controls="notifications">
+        {{{bellIcon}}}{{#hasAlerts}}<span class="notification-dot"></span>{{/hasAlerts}}
+      </button>
+      <div class="popover alerts-popover" id="notifications" hidden>
+        <h2>{{notificationLabel}}</h2>
+        {{#unread}}<a href="#messages">{{{unreadIcon}}}<span><strong>{{unreadLabel}}</strong>{{inboxLabel}}</span></a>{{/unread}}
+        {{#overdue}}<a href="#billing">{{{overdueIcon}}}<span><strong>{{overdueLabel}}</strong>{{billingLabel}}</span></a>{{/overdue}}
+        {{^hasAlerts}}<p>{{caughtUp}}</p>{{/hasAlerts}}
+      </div>
+    </div>
+    <div class="profile">{{{directorAvatar}}}<div><strong>{{director}}</strong><span>{{directorRole}}</span></div></div>
+  </div>
+</header>

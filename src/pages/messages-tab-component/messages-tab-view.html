@@ -1,0 +1,29 @@
+{{{heading}}}
+<div class="panel inbox">
+  <div class="thread-list">
+    <h2>{{inbox}}</h2>
+    {{#threads}}
+    <button class="thread-row{{#active}} active{{/active}}" type="button" data-action="open-thread" data-id="{{id}}" aria-pressed="{{pressed}}">
+      {{{avatar}}}<span><strong>{{subject}}</strong><span>{{contact}}</span></span>{{#unread}}<span class="unread-dot" aria-label="{{unreadLabel}}"></span>{{/unread}}
+    </button>
+    {{/threads}}
+  </div>
+  {{#conversation}}
+  <section class="conversation">
+    <div class="conversation-heading">{{{contact}}}</div>
+    <div class="conversation-messages">
+      {{#messages}}
+      <div class="bubble{{#outgoing}} outgoing{{/outgoing}}">
+        <strong>{{sender}}</strong><p>{{body}}</p><time datetime="{{time}}">{{timestamp}}</time>
+      </div>
+      {{/messages}}
+    </div>
+    <form class="reply-form" data-form="reply" data-id="{{id}}" novalidate>
+      <label><span class="sr-only">{{replyLabel}}</span><textarea name="body" rows="2" placeholder="{{replyPlaceholder}}" required maxlength="1200"></textarea></label>
+      <button type="submit" class="button primary">{{{sendIcon}}} {{replyButton}}</button>
+      <p class="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+  {{/conversation}}
+  {{{empty}}}
+</div>

@@ -1,0 +1,48 @@
+{{{heading}}}
+<section class="welcome">
+  <img src="{{schoolhouse}}" alt="" fetchpriority="high" />
+  <div class="welcome-copy">
+    <h2>{{welcome}}</h2><p>{{attendanceSummary}}</p>
+    <a class="button hero-button" href="#handover">{{{checkIcon}}} {{checkLabel}}</a>
+  </div>
+</section>
+<div class="metrics-grid">
+  {{#metrics}}
+  <a class="metric panel" href="#{{route}}">
+    <div class="metric-label">{{{glyph}}}<span>{{label}}</span></div>
+    <strong>{{value}}</strong><span class="metric-meta">{{details}}</span>
+  </a>
+  {{/metrics}}
+</div>
+<div class="dashboard-grid">
+  <section class="panel chart-panel">
+    <div class="panel-heading">
+      <div><h2>{{chartTitle}}</h2><p>{{chartSubtitle}}</p></div>
+      {{{timeframe}}}
+    </div>
+    {{{chart}}}
+  </section>
+  <section class="panel occupancy-panel">
+    <div class="panel-heading">
+      <div><h2>{{classroomTitle}}</h2><p>{{classroomSubtitle}}</p></div>
+      <a href="#classrooms" class="text-link">{{classroomLink}}</a>
+    </div>
+    {{{classroomAttendance}}}
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>{{activityTitle}}</h2></div></div>
+    <div class="activity-list">
+      {{#updates}}
+      <div class="activity-row">
+        {{{glyph}}}
+        <div><strong>{{title}}</strong><span>{{description}}</span></div>
+        <time datetime="{{time}}">{{timestamp}}</time>
+      </div>
+      {{/updates}}
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>{{eventsTitle}}</h2></div><a href="#calendar" class="text-link">{{calendarLabel}}</a></div>
+    {{{events}}}
+  </section>
+</div>

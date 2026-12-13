@@ -1,0 +1,15 @@
+{{{heading}}}
+<section class="panel records-panel">
+  <div class="table-tools">{{{datePicker}}}{{{roomFilter}}}</div>
+  {{#hasLogs}}
+  <div class="log-list">
+    {{#logs}}
+    <article class="log-row">
+      {{{glyph}}}<div><h2>{{type}} <span>· {{classroom}}</span></h2><p>{{description}}</p></div>
+      <time datetime="{{time}}">{{timestamp}}</time>
+    </article>
+    {{/logs}}
+  </div>
+  {{/hasLogs}}
+  {{{empty}}}
+</section>
